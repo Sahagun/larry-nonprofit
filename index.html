@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Third Chair — a room for every student musician</title>
+<meta name="description" content="Third Chair helps K–12 students publish the music they make and hear back from people who take it seriously.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FBF7F2;
+    --surface:#FFFFFF;
+    --text:#1E1A22;
+    --muted:#6B6472;
+    --primary:#E85D4A;
+    --secondary:#63507B;
+    --accent:#F2A93B;
+    --donate:#0E9673;
+
+    --line:rgba(30,26,34,.12);
+    --ink-soft:rgba(30,26,34,.06);
+    --radius:22px;
+    --radius-lg:28px;
+    --shadow:0 18px 50px -24px rgba(30,26,34,.45);
+    --shadow-soft:0 10px 30px -18px rgba(30,26,34,.4);
+    --maxw:1180px;
+
+    --font-head:"Fraunces",ui-serif,Georgia,"Times New Roman",serif;
+    --font-body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:88px}
+  body{
+    margin:0;background:var(--bg);color:var(--text);
+    font-family:var(--font-body);font-size:17px;line-height:1.65;
+    -webkit-font-smoothing:antialiased;overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:var(--font-head);line-height:1.05;margin:0;letter-spacing:-.02em}
+  h1{font-size:clamp(2.6rem,6.4vw,4.6rem);font-weight:900}
+  h2{font-size:clamp(2rem,4.4vw,3.1rem);font-weight:700}
+  h3{font-size:1.3rem;font-weight:700;letter-spacing:-.01em}
+  p{margin:0 0 1.1rem}
+  a{color:inherit}
+  img{max-width:100%;display:block}
+
+  .wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:22px}
+  section{padding:clamp(72px,10vw,132px) 0;position:relative}
+  .eyebrow{
+    font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;
+    color:var(--primary);margin-bottom:14px;display:block;
+  }
+  .lede{font-size:clamp(1.05rem,1.9vw,1.28rem);color:var(--muted);max-width:62ch}
+
+  /* ---------- nav ---------- */
+  .nav{
+    position:sticky;top:0;z-index:60;
+    backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);
+    background:rgba(251,247,242,.78);border-bottom:1px solid var(--line);
+  }
+  .nav-inner{display:flex;align-items:center;gap:18px;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-family:var(--font-head);
+    font-weight:900;font-size:1.16rem;letter-spacing:-.03em;margin-right:auto}
+  .nav-links{display:flex;align-items:center;gap:6px;list-style:none;margin:0;padding:0}
+  .nav-links a{
+    text-decoration:none;font-size:.88rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;
+    padding:10px 14px;border-radius:99px;color:var(--text);transition:background .2s,color .2s;
+  }
+  .nav-links a:hover{background:var(--ink-soft)}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    font-family:var(--font-body);font-size:.95rem;font-weight:700;
+    padding:13px 24px;border-radius:99px;border:1px solid transparent;cursor:pointer;
+    text-decoration:none;transition:transform .18s,box-shadow .18s,background .18s,color .18s;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn:active{transform:translateY(0)}
+  :where(a,button,input,textarea,select):focus-visible{
+    outline:3px solid var(--secondary);outline-offset:3px;border-radius:8px;
+  }
+  .btn-donate{background:var(--donate);color:#fff;box-shadow:0 10px 24px -12px var(--donate)}
+  .btn-donate:hover{background:#0b7d61}
+  .btn-primary{background:var(--text);color:var(--bg)}
+  .btn-primary:hover{background:#000}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{background:var(--ink-soft)}
+  .nav .btn-donate{padding:11px 20px;font-size:.88rem}
+  .nav-toggle{display:none;background:none;border:1px solid var(--line);border-radius:12px;
+    padding:9px 11px;cursor:pointer}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:clamp(48px,7vw,88px);overflow:hidden}
+  .hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(28px,5vw,62px);align-items:center}
+  .hero h1 span{color:var(--primary);font-style:italic}
+  .hero .lede{margin-top:20px}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .hero-figure{position:relative}
+  .hero-photo{
+    border-radius:var(--radius-lg);overflow:hidden;box-shadow:var(--shadow);
+    aspect-ratio:4/3;transform:rotate(-1.4deg);
+  }
+  .hero-photo img{width:100%;height:100%;object-fit:cover}
+  .hero-svg{position:absolute;left:-30px;bottom:-34px;width:min(230px,48%);filter:drop-shadow(0 14px 26px rgba(30,26,34,.24))}
+  .stat-strip{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);
+  }
+  .stat{
+    background:var(--surface);border:1px solid var(--line);border-radius:16px;
+    padding:12px 17px;box-shadow:var(--shadow-soft);
+  }
+  .stat b{font-family:var(--font-head);font-size:1.35rem;display:block;line-height:1.1}
+  .stat span{font-size:.78rem;color:var(--muted)}
+
+  /* ---------- shared blocks ---------- */
+  .glass{
+    background:rgba(255,255,255,.62);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border:1px solid rgba(255,255,255,.75);
+    border-radius:var(--radius-lg);box-shadow:var(--shadow-soft);
+  }
+  .band{background:var(--secondary);color:#fff}
+  .band .eyebrow{color:var(--accent)}
+  .band .lede{color:rgba(255,255,255,.82)}
+  .divider{display:block;width:100%;height:auto;color:var(--secondary)}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,4vw,56px);align-items:center}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:20px;margin-top:44px}
+  .card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--shadow-soft);
+    transition:transform .25s,box-shadow .25s;
+  }
+  .card:hover{transform:translateY(-6px);box-shadow:var(--shadow)}
+  .card-media{aspect-ratio:16/10;background:var(--ink-soft);position:relative}
+  .card-media img{width:100%;height:100%;object-fit:cover}
+  .card-body{padding:22px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .card-body p{margin:0;color:var(--muted);font-size:.95rem}
+  .tag{
+    align-self:flex-start;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    background:rgba(232,93,74,.12);color:var(--primary);padding:5px 11px;border-radius:99px;
+  }
+  .icon{width:26px;height:26px;flex:none}
+
+  .prob-list{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:14px}
+  .prob-list li{display:flex;gap:15px;align-items:flex-start;
+    background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:19px 21px}
+  .prob-list b{display:block;margin-bottom:3px}
+  .prob-list p{margin:0;color:var(--muted);font-size:.95rem}
+
+  .timeline{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:0;position:relative}
+  .timeline li{position:relative;padding:0 0 34px 44px;border-left:2px solid rgba(255,255,255,.28)}
+  .timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+  .timeline .dot{position:absolute;left:-11px;top:2px;width:20px;height:20px;border-radius:50%;
+    background:var(--accent);border:4px solid var(--secondary)}
+  .timeline h3{margin-bottom:5px}
+  .timeline p{color:rgba(255,255,255,.8);margin:0;font-size:.97rem}
+
+  .impact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:44px}
+  .impact-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .impact-num{font-family:var(--font-head);font-size:2.6rem;font-weight:900;color:var(--primary);line-height:1}
+  .impact-card p{margin:8px 0 0;color:var(--muted);font-size:.93rem}
+  .impact-note{margin-top:26px;font-size:.87rem;color:var(--muted);max-width:70ch}
+
+  .founder-card{display:grid;grid-template-columns:200px 1fr;gap:34px;align-items:start;padding:clamp(24px,4vw,44px)}
+  .founder-photo{width:200px;height:200px;border-radius:26px;overflow:hidden;background:var(--ink-soft);
+    box-shadow:var(--shadow-soft)}
+  .founder-photo img,.founder-photo svg{width:100%;height:100%;object-fit:cover;display:block}
+  .founder-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:.8rem;background:var(--ink-soft);padding:6px 13px;border-radius:99px;color:var(--muted)}
+
+  form{display:grid;gap:16px;margin-top:32px}
+  .field label{display:block;font-size:.85rem;font-weight:700;margin-bottom:7px}
+  .field input,.field textarea{
+    width:100%;font:inherit;font-size:.98rem;color:var(--text);background:var(--surface);
+    border:1px solid var(--line);border-radius:14px;padding:13px 15px;transition:border-color .2s;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--secondary)}
+  .field textarea{resize:vertical;min-height:132px}
+  .err{color:#B3261E;font-size:.82rem;margin-top:6px;display:none}
+  .field.invalid input,.field.invalid textarea{border-color:#B3261E}
+  .field.invalid .err{display:block}
+
+  .amounts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 18px}
+  .amount{
+    font:inherit;font-weight:700;background:var(--surface);color:var(--text);
+    border:1.5px solid var(--line);border-radius:16px;padding:14px 24px;cursor:pointer;
+    transition:border-color .2s,background .2s,transform .15s;
+  }
+  .amount:hover{transform:translateY(-2px)}
+  .amount[aria-pressed="true"]{border-color:var(--donate);background:rgba(14,150,115,.1);color:#0b6b53}
+  #customAmount{max-width:190px}
+
+  .toast{
+    position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);
+    background:var(--text);color:var(--bg);padding:14px 22px;border-radius:99px;
+    box-shadow:var(--shadow);z-index:120;transition:transform .4s cubic-bezier(.2,.9,.3,1.2);
+    font-size:.93rem;font-weight:600;max-width:90vw;text-align:center;
+  }
+  .toast.show{transform:translate(-50%,0)}
+
+  .modal{
+    position:fixed;inset:0;z-index:130;display:none;place-items:center;padding:22px;
+    background:rgba(30,26,34,.55);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px);
+  }
+  .modal.open{display:grid}
+  .modal-card{background:var(--surface);border-radius:var(--radius-lg);padding:36px;max-width:440px;
+    width:100%;text-align:center;box-shadow:var(--shadow)}
+  .modal-card svg{margin:0 auto 14px}
+
+  footer{background:var(--text);color:rgba(251,247,242,.72);padding:56px 0 40px}
+  .foot-grid{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;align-items:flex-start}
+  footer a{color:rgba(251,247,242,.9)}
+  .foot-links{display:flex;flex-wrap:wrap;gap:18px;list-style:none;margin:0;padding:0}
+  .foot-links a{text-decoration:none;font-size:.9rem}
+  .foot-links a:hover{text-decoration:underline}
+  .copyright{margin-top:34px;padding-top:22px;border-top:1px solid rgba(251,247,242,.16);
+    font-size:.83rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+  [data-animate]{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
+  [data-animate].in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    [data-animate]{opacity:1;transform:none;transition:none}
+    .btn:hover,.card:hover,.amount:hover{transform:none}
+  }
+
+  @media (max-width:900px){
+    .hero-grid,.grid-2,.founder-card{grid-template-columns:1fr}
+    .founder-photo{width:160px;height:160px}
+    .hero-photo{transform:none}
+    .hero-svg{display:none}
+    .nav-links{
+      display:none;position:absolute;top:72px;left:0;right:0;flex-direction:column;align-items:stretch;
+      background:var(--bg);border-bottom:1px solid var(--line);padding:12px 22px 20px;gap:2px;
+    }
+    .nav-links.open{display:flex}
+    .nav-links a{padding:13px 12px}
+    .nav-toggle{display:inline-flex}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#home">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#E85D4A"/>
+        <path d="M9 21.5V11.2l12-2.2v10.3" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="9" cy="21.5" r="3.1" fill="#fff"/><circle cx="21" cy="19.3" r="3.1" fill="#fff"/>
+      </svg>
+      Third&nbsp;Chair
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks" aria-label="Toggle menu">
+      <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true">
+        <path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="2"/>
+      </svg>
+    </button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#evolution">About Us</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a class="btn btn-donate" href="#donate">Donate</a></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<!-- ============ HOME ============ -->
+<section id="home" class="hero">
+  <div class="wrap hero-grid">
+    <div data-animate>
+      <span class="eyebrow">For student musicians, K–12</span>
+      <h1>The music gets made. Then it <span>disappears.</span></h1>
+      <p class="lede">Third Chair gives young musicians somewhere to put the thing they just recorded — and someone who will actually listen to it. We build and run the tools that let school music programs publish student work safely, and we help students hear back from people who take their playing seriously.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#programs">See what we run</a>
+        <a class="btn btn-ghost" href="#evolution">How this started</a>
+      </div>
+      <div class="stat-strip">
+        <div class="stat"><b>K–12</b><span>every grade, every genre</span></div>
+        <div class="stat"><b>3 tags</b><span>genre · instrument · mood</span></div>
+        <div class="stat"><b>24 hrs</b><span>moderation response</span></div>
+      </div>
+    </div>
+    <div class="hero-figure" data-animate>
+      <div class="hero-photo">
+        <img src="assets/hero-bg.jpg" alt="A student orchestra mid-rehearsal, conductor raising a baton" loading="lazy" width="1080" height="810">
+      </div>
+      <!-- Hero SVG: waveform blooming out of a music stand -->
+      <svg class="hero-svg" viewBox="0 0 240 200" role="img" aria-label="A music stand with a sound wave rising from it">
+        <rect x="0" y="0" width="240" height="200" rx="26" fill="#63507B"/>
+        <g stroke="#F2A93B" stroke-width="9" stroke-linecap="round">
+          <path d="M34 120v-26"/><path d="M58 132v-52"/><path d="M82 142v-76"/>
+          <path d="M106 128v-44"/><path d="M130 148v-90"/><path d="M154 124v-36"/>
+          <path d="M178 138v-62"/><path d="M202 118v-22"/>
+        </g>
+        <path d="M28 160h184" stroke="#FBF7F2" stroke-width="6" stroke-linecap="round"/>
+        <path d="M120 160v22" stroke="#FBF7F2" stroke-width="6" stroke-linecap="round"/>
+        <path d="M96 186h48" stroke="#FBF7F2" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROBLEM ============ -->
+<section id="problem">
+  <div class="wrap">
+    <div data-animate style="max-width:70ch">
+      <span class="eyebrow">The problem</span>
+      <h2>A recording nobody hears is just a file.</h2>
+      <p class="lede">School music programs produce an enormous amount of work and almost none of it survives the semester. A student nails a piece on a Tuesday, records it on a phone, and it sits in a camera roll forever.</p>
+    </div>
+    <ul class="prob-list" data-animate>
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#E85D4A" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 12h8M12 8v8"/>
+        </svg>
+        <div><b>Two concerts a year is not enough</b><p>A winter and a spring concert give each student a handful of minutes on stage. Everything else — the practice takes, the covers, the pieces written at midnight — has no audience at all.</p></div>
+      </li>
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#E85D4A" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M12 2 3 7v6c0 5 3.8 8.4 9 9 5.2-.6 9-4 9-9V7l-9-5Z"/><path d="M12 9v4"/><path d="M12 16h.01"/>
+        </svg>
+        <div><b>General platforms are the wrong room</b><p>Sending a twelve-year-old's cello recording to an open comment section is not feedback, it's exposure. Students need a space built for minors, with reporting, blocking, and a person reading the reports.</p></div>
+      </li>
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#E85D4A" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/>
+        </svg>
+        <div><b>Nothing is findable</b><p>Even when schools do post recordings, they land in a folder named by date. No one can search for jazz trumpet, or a piece that sounds like the one they are learning, or the eighth grader who plays like they do.</p></div>
+      </li>
+      <li>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="#E85D4A" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 20v-6a8 8 0 0 1 16 0v6"/><path d="M4 17h4v4H4zM16 17h4v4h-4z"/>
+        </svg>
+        <div><b>Feedback stops at the band room door</b><p>The students most likely to keep playing are the ones who heard, from someone outside their own classroom, that what they made was worth hearing. Most never get that.</p></div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 90V44c180-34 360 22 540 22s360-56 540-56 240 30 360 34v46Z" fill="currentColor"/>
+</svg>
+
+<!-- ============ EVOLUTION ============ -->
+<section id="evolution" class="band">
+  <div class="wrap">
+    <div data-animate style="max-width:70ch">
+      <span class="eyebrow">About us</span>
+      <h2>It started as a favor for one music teacher.</h2>
+      <p class="lede">Third Chair grew directly out of a high school project. Every piece of what we run today existed first as something one student built because his school needed it.</p>
+    </div>
+    <ol class="timeline" data-animate>
+      <li>
+        <span class="dot"></span>
+        <h3>An upload page</h3>
+        <p>The first version did one thing: let a music teacher hand out a key and let students upload a video without an account, a login, or a public link. Files went straight to the school's own storage.</p>
+      </li>
+      <li>
+        <span class="dot"></span>
+        <h3>Tags, because nothing was findable</h3>
+        <p>A folder of files is not a library. Uploads started carrying genre, featured instrument, mood, and grade level — the four things that let a seventh grader find the other seventh graders playing what they play.</p>
+      </li>
+      <li>
+        <span class="dot"></span>
+        <h3>A gallery students actually opened</h3>
+        <p>A companion app turned the upload archive into something browsable: filter by mood, watch a performance full screen, leave a comment on the work rather than on the person.</p>
+      </li>
+      <li>
+        <span class="dot"></span>
+        <h3>Safety, before scale</h3>
+        <p>Opening it beyond one school meant building the rest: verified creator keys, reporting on every post and comment, blocking, filtering before anything publishes, and terms written for an audience that includes children.</p>
+      </li>
+      <li>
+        <span class="dot"></span>
+        <h3>Third Chair</h3>
+        <p>The tooling works. The nonprofit exists to get it into schools that could never build it themselves, and to keep it free for the students using it.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<svg class="divider" viewBox="0 0 1440 90" preserveAspectRatio="none" style="transform:scaleY(-1)" aria-hidden="true">
+  <path d="M0 90V44c180-34 360 22 540 22s360-56 540-56 240 30 360 34v46Z" fill="currentColor"/>
+</svg>
+
+<!-- ============ PROGRAMS ============ -->
+<section id="programs">
+  <div class="wrap">
+    <div data-animate style="max-width:70ch">
+      <span class="eyebrow">What we run</span>
+      <h2>Four programs, one purpose: get the work heard.</h2>
+      <p class="lede">Each of these exists because a school asked for it. We would rather run four things properly than list twelve.</p>
+    </div>
+    <div class="cards">
+      <article class="card" data-animate>
+        <div class="card-media"><img src="assets/program1.jpg" alt="A teenager recording music at a home studio setup" loading="lazy" width="1080" height="720"></div>
+        <div class="card-body">
+          <span class="tag">First Take</span>
+          <h3>A monthly recording prompt</h3>
+          <p>One prompt a month — a mood, a key, a two-bar phrase to answer. Students record a single take on whatever they have and publish it. Low stakes on purpose: the point is finishing something and putting it up, not producing it perfectly.</p>
+        </div>
+      </article>
+      <article class="card" data-animate>
+        <div class="card-media"><img src="assets/program2.jpg" alt="Brass players in a high school band performing outdoors" loading="lazy" width="1080" height="721"></div>
+        <div class="card-body">
+          <span class="tag">The Upload Desk</span>
+          <h3>Getting a school publishing</h3>
+          <p>We sit with a music teacher and get their program live: issuing creator keys, tagging the back catalogue of concert recordings, and setting up who moderates what. Most schools are publishing inside an afternoon.</p>
+        </div>
+      </article>
+      <article class="card" data-animate>
+        <div class="card-media"><img src="assets/program3.jpg" alt="An older student showing a younger guitarist something on a tablet" loading="lazy" width="1080" height="721"></div>
+        <div class="card-body">
+          <span class="tag">Signal Chain</span>
+          <h3>Older players, younger players</h3>
+          <p>We pair upperclassmen and alumni with younger students who play the same instrument. Mentors leave real comments on real uploads — specific, kind, and about the playing. Every mentor is verified before they can post.</p>
+        </div>
+      </article>
+      <article class="card" data-animate>
+        <div class="card-media"><img src="assets/program4.jpg" alt="A group of schoolchildren in uniform outdoors" loading="lazy" width="1080" height="864"></div>
+        <div class="card-body">
+          <span class="tag">Room Tone</span>
+          <h3>A lending library for gear</h3>
+          <p>A decent microphone is the difference between a recording that sounds like a student and one that sounds like a phone in a hallway. We ship a shared kit to partner schools and rotate it between students who ask.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IMPACT ============ -->
+<section id="impact">
+  <div class="wrap grid-2">
+    <div data-animate>
+      <span class="eyebrow">Impact goals</span>
+      <h2>What we are trying to be true by the end of next school year.</h2>
+      <p class="lede">These are targets, not results. We would rather publish the number we are aiming at and be held to it.</p>
+      <div class="impact-grid">
+        <div class="impact-card"><div class="impact-num">25</div><p>partner school music programs publishing regularly</p></div>
+        <div class="impact-card"><div class="impact-num">2,000</div><p>student performances kept somewhere they can be found</p></div>
+        <div class="impact-card"><div class="impact-num">150</div><p>verified mentors leaving feedback on younger players' work</p></div>
+        <div class="impact-card"><div class="impact-num">&lt;24h</div><p>median time from a report being filed to a human acting on it</p></div>
+      </div>
+      <p class="impact-note">We measure one more thing that is harder to put in a box: how many students upload a second time. A single upload is a school assignment. A second one is a musician deciding this is worth doing.</p>
+    </div>
+    <div data-animate>
+      <div class="hero-photo" style="transform:rotate(1.2deg)">
+        <img src="assets/impact1.jpg" alt="Students in a music classroom setting" loading="lazy" width="1080" height="720">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOUNDER ============ -->
+<section id="founder">
+  <div class="wrap">
+    <span class="eyebrow" data-animate>The founder</span>
+    <h2 data-animate style="max-width:16ch">Built by a student, for students.</h2>
+    <div class="glass founder-card" data-animate style="margin-top:36px">
+      <div class="founder-photo" id="founderPhoto">
+        <!-- Replaced at runtime by assets/founder.png when that file exists -->
+        <svg viewBox="0 0 200 200" role="img" aria-label="Illustrated portrait placeholder">
+          <rect width="200" height="200" rx="26" fill="#63507B"/>
+          <circle cx="100" cy="78" r="34" fill="#FBF7F2"/>
+          <path d="M40 178c0-31 27-52 60-52s60 21 60 52Z" fill="#FBF7F2"/>
+          <path d="M126 60v34" stroke="#E85D4A" stroke-width="7" stroke-linecap="round"/>
+          <circle cx="120" cy="96" r="8" fill="#E85D4A"/>
+          <path d="M126 60l18-5" stroke="#E85D4A" stroke-width="7" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <div>
+        <h3>Larry Yuheng Li</h3>
+        <p style="color:var(--muted);margin-top:6px">Founder · Studying Computer Science</p>
+        <p style="margin-top:16px">Larry built the first version of this because his school's music program had no way to share what students were recording. The upload tool came first, then the tagging, then a gallery app so people would actually browse it — and then, once it left one building, all the moderation work that turns a file share into a place children can safely be.</p>
+        <p>He is studying Computer Science, and most of what he has learned about software he learned from this: that the hard part was never the video player. It was the reporting queue, the blocked-user list, and the terms of use — the unglamorous machinery that decides whether a young person's first audience is a good one.</p>
+        <div class="founder-meta">
+          <span class="chip">Computer Science</span>
+          <span class="chip">Music technology</span>
+          <span class="chip">Trust &amp; safety</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="wrap grid-2">
+    <div data-animate>
+      <span class="eyebrow">Contact</span>
+      <h2>Bring this to your music program.</h2>
+      <p class="lede">If you teach music, run a district arts program, or want to mentor, tell us a little about your students and we will write back.</p>
+      <p style="margin-top:22px">
+        Or email us directly at<br>
+        <a href="mailto:larrylovesemail@gmail.com" style="font-weight:700;color:var(--primary)">larrylovesemail@gmail.com</a>
+      </p>
+      <svg width="132" height="112" viewBox="0 0 132 112" aria-hidden="true" style="margin-top:26px">
+        <rect x="6" y="22" width="120" height="80" rx="16" fill="#FFF" stroke="#1E1A22" stroke-opacity=".14" stroke-width="2"/>
+        <path d="M14 34l52 34 52-34" fill="none" stroke="#E85D4A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="106" cy="26" r="15" fill="#F2A93B"/>
+        <path d="M100 30V18l12-2v12" stroke="#1E1A22" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <circle cx="100" cy="30" r="3.1" fill="#1E1A22"/><circle cx="112" cy="28" r="3.1" fill="#1E1A22"/>
+      </svg>
+    </div>
+    <form id="contactForm" novalidate data-animate>
+      <div class="field">
+        <label for="cName">Your name</label>
+        <input id="cName" name="name" type="text" autocomplete="name" required>
+        <span class="err">Please tell us your name.</span>
+      </div>
+      <div class="field">
+        <label for="cEmail">Email</label>
+        <input id="cEmail" name="email" type="email" autocomplete="email" required>
+        <span class="err">Please enter a valid email address.</span>
+      </div>
+      <div class="field">
+        <label for="cMessage">Message</label>
+        <textarea id="cMessage" name="message" required placeholder="Which school or program are you with, and what are your students working on?"></textarea>
+        <span class="err">Please write us a short message.</span>
+      </div>
+      <button class="btn btn-primary" type="submit" style="justify-self:start">Send message</button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ DONATE ============ -->
+<section id="donate" class="band">
+  <div class="wrap grid-2">
+    <div data-animate>
+      <span class="eyebrow">Donate</span>
+      <h2>Keep it free for the students using it.</h2>
+      <p class="lede">Schools do not pay us, and students never will. Donations cover storage for the recordings, the microphone kits that rotate between schools, and the moderation that keeps the whole thing safe enough to hand to a twelve-year-old.</p>
+      <ul style="list-style:none;padding:0;margin:26px 0 0;display:grid;gap:12px;color:rgba(255,255,255,.86);font-size:.97rem">
+        <li>$10 — hosts one student's recordings for a year</li>
+        <li>$25 — tags and archives a full concert back catalogue</li>
+        <li>$50 — puts a microphone in a student's hands for a term</li>
+      </ul>
+    </div>
+    <div class="glass" style="padding:clamp(24px,4vw,38px);background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.24)" data-animate>
+      <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" style="margin-bottom:6px">
+        <path d="M48 84S12 62 12 38a20 20 0 0 1 36-12 20 20 0 0 1 36 12c0 24-36 46-36 46Z" fill="#E85D4A"/>
+        <path d="M38 52V32l22-4v20" stroke="#FBF7F2" stroke-width="4.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="38" cy="52" r="5.6" fill="#FBF7F2"/><circle cx="60" cy="48" r="5.6" fill="#FBF7F2"/>
+      </svg>
+      <h3 style="color:#fff">Choose an amount</h3>
+      <div class="amounts" role="group" aria-label="Donation amount">
+        <button class="amount" type="button" data-amount="10">$10</button>
+        <button class="amount" type="button" data-amount="25">$25</button>
+        <button class="amount" type="button" data-amount="50">$50</button>
+      </div>
+      <div class="field">
+        <label for="customAmount" style="color:#fff">Or another amount</label>
+        <input id="customAmount" type="number" min="1" step="1" placeholder="$ Other">
+      </div>
+      <button class="btn btn-donate" id="donateContinue" type="button" style="margin-top:20px;width:100%">Continue</button>
+      <p style="color:rgba(255,255,255,.66);font-size:.82rem;margin:14px 0 0">This is a demonstration site — no payment is processed and no card details are collected.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div style="max-width:34ch">
+        <div class="brand" style="color:#FBF7F2;margin-bottom:10px">
+          <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true">
+            <rect width="32" height="32" rx="9" fill="#E85D4A"/>
+            <path d="M9 21.5V11.2l12-2.2v10.3" stroke="#fff" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="21.5" r="3.1" fill="#fff"/><circle cx="21" cy="19.3" r="3.1" fill="#fff"/>
+          </svg>
+          Third&nbsp;Chair
+        </div>
+        <p style="font-size:.92rem;margin:0">Named for everyone who is not the soloist — which is almost everyone, and which is where most of the music actually comes from.</p>
+      </div>
+      <ul class="foot-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#problem">The problem</a></li>
+        <li><a href="#evolution">About us</a></li>
+        <li><a href="#programs">Programs</a></li>
+        <li><a href="#impact">Impact</a></li>
+        <li><a href="#founder">Founder</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#donate">Donate</a></li>
+      </ul>
+      <div>
+        <p style="font-size:.85rem;margin:0 0 6px;letter-spacing:.1em;text-transform:uppercase">Email</p>
+        <a href="mailto:larrylovesemail@gmail.com" style="font-weight:600">larrylovesemail@gmail.com</a>
+      </div>
+    </div>
+    <div class="copyright">
+      <span>&copy; <span id="year">2026</span> Third Chair. All rights reserved.</span>
+      <span>Founded by Larry Yuheng Li</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="modal" id="donateModal" role="dialog" aria-modal="true" aria-labelledby="donateModalTitle">
+  <div class="modal-card">
+    <svg width="70" height="70" viewBox="0 0 70 70" aria-hidden="true">
+      <circle cx="35" cy="35" r="33" fill="rgba(14,150,115,.12)"/>
+      <path d="M22 36l9 9 17-19" stroke="#0E9673" stroke-width="5.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <h3 id="donateModalTitle">Thank you</h3>
+    <p style="color:var(--muted);margin-top:10px" id="donateModalBody"></p>
+    <button class="btn btn-primary" id="donateModalClose" type="button">Close</button>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ---------- smooth scroll, with a polyfill for browsers without it ---------- */
+  var supportsSmooth = 'scrollBehavior' in document.documentElement.style;
+  var reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function easeInOutQuad(t) { return t < .5 ? 2 * t * t : -1 + (4 - 2 * t) * t; }
+
+  function scrollToY(targetY, duration) {
+    var startY = window.pageYOffset;
+    var delta = targetY - startY;
+    var start = null;
+    function step(now) {
+      if (start === null) start = now;
+      var progress = Math.min((now - start) / duration, 1);
+      window.scrollTo(0, startY + delta * easeInOutQuad(progress));
+      if (progress < 1) window.requestAnimationFrame(step);
+    }
+    window.requestAnimationFrame(step);
+  }
+
+  function goToHash(hash) {
+    var target = document.querySelector(hash);
+    if (!target) return false;
+    var top = target.getBoundingClientRect().top + window.pageYOffset - 80;
+    if (supportsSmooth && !reduceMotion) {
+      window.scrollTo({ top: top, behavior: 'smooth' });
+    } else if (reduceMotion) {
+      window.scrollTo(0, top);
+    } else {
+      scrollToY(top, 620);
+    }
+    return true;
+  }
+
+  document.addEventListener('click', function (event) {
+    var link = event.target.closest ? event.target.closest('a[href^="#"]') : null;
+    if (!link) return;
+    var hash = link.getAttribute('href');
+    if (!hash || hash === '#') return;
+    if (goToHash(hash)) {
+      event.preventDefault();
+      history.replaceState(null, '', hash);
+      navLinks.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  /* ---------- mobile nav ---------- */
+  var navToggle = document.getElementById('navToggle');
+  var navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', function () {
+    var open = navLinks.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
+
+  /* ---------- scroll animations, with a fallback that just shows everything ---------- */
+  var animated = document.querySelectorAll('[data-animate]');
+  if ('IntersectionObserver' in window && !reduceMotion) {
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('in');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: .12, rootMargin: '0px 0px -40px 0px' });
+    Array.prototype.forEach.call(animated, function (el) { observer.observe(el); });
+  } else {
+    Array.prototype.forEach.call(animated, function (el) { el.classList.add('in'); });
+  }
+
+  /* ---------- founder photo: use assets/founder.png only if it really exists ---------- */
+  (function () {
+    var holder = document.getElementById('founderPhoto');
+    var probe = new Image();
+    probe.onload = function () {
+      if (!probe.naturalWidth) return;
+      var img = document.createElement('img');
+      img.src = 'assets/founder.png';
+      img.alt = 'Larry Yuheng Li, founder of Third Chair';
+      img.loading = 'lazy';
+      holder.innerHTML = '';
+      holder.appendChild(img);
+    };
+    probe.onerror = function () { /* keep the inline SVG avatar */ };
+    probe.src = 'assets/founder.png';
+  })();
+
+  /* ---------- toast ---------- */
+  var toast = document.getElementById('toast');
+  var toastTimer;
+  function showToast(message) {
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 4200);
+  }
+
+  /* ---------- contact form ---------- */
+  var form = document.getElementById('contactForm');
+  var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function validateField(input) {
+    var field = input.parentElement;
+    var value = input.value.trim();
+    var ok = input.type === 'email' ? emailPattern.test(value) : value.length > 0;
+    field.classList.toggle('invalid', !ok);
+    return ok;
+  }
+
+  Array.prototype.forEach.call(form.querySelectorAll('input, textarea'), function (input) {
+    input.addEventListener('blur', function () { validateField(input); });
+    input.addEventListener('input', function () {
+      if (input.parentElement.classList.contains('invalid')) validateField(input);
+    });
+  });
+
+  form.addEventListener('submit', function (event) {
+    event.preventDefault();
+    var inputs = form.querySelectorAll('input, textarea');
+    var valid = true;
+    var firstBad = null;
+    Array.prototype.forEach.call(inputs, function (input) {
+      if (!validateField(input)) {
+        valid = false;
+        if (!firstBad) firstBad = input;
+      }
+    });
+    if (!valid) { firstBad.focus(); return; }
+    form.reset();
+    showToast('Thank you — your message is on its way. We reply within a few days.');
+  });
+
+  /* ---------- donate ---------- */
+  var amountButtons = document.querySelectorAll('.amount');
+  var customAmount = document.getElementById('customAmount');
+  var selected = null;
+
+  Array.prototype.forEach.call(amountButtons, function (button) {
+    button.setAttribute('aria-pressed', 'false');
+    button.addEventListener('click', function () {
+      selected = button.getAttribute('data-amount');
+      customAmount.value = '';
+      Array.prototype.forEach.call(amountButtons, function (other) {
+        other.setAttribute('aria-pressed', other === button ? 'true' : 'false');
+      });
+    });
+  });
+
+  customAmount.addEventListener('input', function () {
+    selected = null;
+    Array.prototype.forEach.call(amountButtons, function (button) {
+      button.setAttribute('aria-pressed', 'false');
+    });
+  });
+
+  var modal = document.getElementById('donateModal');
+  var modalBody = document.getElementById('donateModalBody');
+  var modalClose = document.getElementById('donateModalClose');
+  var lastFocused = null;
+
+  function closeModal() {
+    modal.classList.remove('open');
+    if (lastFocused) lastFocused.focus();
+  }
+
+  document.getElementById('donateContinue').addEventListener('click', function () {
+    var custom = parseFloat(customAmount.value);
+    var amount = selected || (isFinite(custom) && custom > 0 ? String(Math.round(custom)) : null);
+    if (!amount) {
+      showToast('Pick an amount first, or type one in the box.');
+      customAmount.focus();
+      return;
+    }
+    lastFocused = document.activeElement;
+    modalBody.textContent = 'Your $' + amount +
+      ' would go straight to storage, microphones, and moderation. This is a demonstration site, ' +
+      'so nothing has been charged.';
+    modal.classList.add('open');
+    modalClose.focus();
+  });
+
+  modalClose.addEventListener('click', closeModal);
+  modal.addEventListener('click', function (event) {
+    if (event.target === modal) closeModal();
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && modal.classList.contains('open')) closeModal();
+  });
+
+  /* ---------- footer year ---------- */
+  document.getElementById('year').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
